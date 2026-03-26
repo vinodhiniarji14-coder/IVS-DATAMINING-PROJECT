@@ -1,0 +1,63 @@
+=== Run information ===
+
+Scheme:       weka.associations.Apriori -N 10 -T 0 -C 0.9 -D 0.05 -U 1.0 -M 0.1 -S -1.0 -c -1
+Relation:     ai_impact_student_performance_dataset-weka.filters.unsupervised.attribute.Discretize-B10-M-1.0-Rfirst-last-precision6
+Instances:    8000
+Attributes:   26
+              student_id
+              age
+              gender
+              grade_level
+              study_hours_per_day
+              uses_ai
+              ai_usage_time_minutes
+              ai_tools_used
+              ai_usage_purpose
+              ai_dependency_score
+              ai_generated_content_percentage
+              ai_prompts_per_week
+              ai_ethics_score
+              last_exam_score
+              assignment_scores_avg
+              attendance_percentage
+              concept_understanding_score
+              study_consistency_index
+              improvement_rate
+              sleep_hours
+              social_media_hours
+              tutoring_hours
+              class_participation_score
+              final_score
+              passed
+              performance_category
+=== Associator model (full training set) ===
+
+
+Apriori
+=======
+
+Minimum support: 0.2 (1600 instances)
+Minimum metric <confidence>: 0.9
+Number of cycles performed: 16
+
+Generated sets of large itemsets:
+
+Size of set of large itemsets L(1): 9
+
+Size of set of large itemsets L(2): 16
+
+Size of set of large itemsets L(3): 7
+
+Best rules found:
+
+ 1. performance_category=Medium 4705 ==> passed='(0.9-inf)' 4705    <conf:(1)> lift:(1.12) lev:(0.07) [521] conv:(521.08)
+ 2. uses_ai='(0.9-inf)' performance_category=Medium 3028 ==> passed='(0.9-inf)' 3028    <conf:(1)> lift:(1.12) lev:(0.04) [335] conv:(335.35)
+ 3. gender=Male performance_category=Medium 2303 ==> passed='(0.9-inf)' 2303    <conf:(1)> lift:(1.12) lev:(0.03) [255] conv:(255.06)
+ 4. gender=Female performance_category=Medium 2243 ==> passed='(0.9-inf)' 2243    <conf:(1)> lift:(1.12) lev:(0.03) [248] conv:(248.41)
+ 5. final_score='(54.25-62.56]' 1862 ==> passed='(0.9-inf)' 1862    <conf:(1)> lift:(1.12) lev:(0.03) [206] conv:(206.22)
+ 6. final_score='(54.25-62.56]' 1862 ==> performance_category=Medium 1862    <conf:(1)> lift:(1.7) lev:(0.1) [766] conv:(766.91)
+ 7. final_score='(54.25-62.56]' performance_category=Medium 1862 ==> passed='(0.9-inf)' 1862    <conf:(1)> lift:(1.12) lev:(0.03) [206] conv:(206.22)
+ 8. final_score='(54.25-62.56]' passed='(0.9-inf)' 1862 ==> performance_category=Medium 1862    <conf:(1)> lift:(1.7) lev:(0.1) [766] conv:(766.91)
+ 9. final_score='(54.25-62.56]' 1862 ==> passed='(0.9-inf)' performance_category=Medium 1862    <conf:(1)> lift:(1.7) lev:(0.1) [766] conv:(766.91)
+10. uses_ai='(-inf-0.1]' performance_category=Medium 1677 ==> passed='(0.9-inf)' 1677    <conf:(1)> lift:(1.12) lev:(0.02) [185] conv:(185.73)
+
